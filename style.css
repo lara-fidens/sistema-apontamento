@@ -1,0 +1,121 @@
+
+/* 1. Configurações gerais da página */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #F3F5F8;
+    color: #263445;
+    margin: 0;
+    padding: 30px;
+}
+
+/* 2. Título principal */
+
+h1 {
+    color: #17365D;
+    text-align: center;
+    font-size: 28px;
+}
+
+/* 3. Subtítulo */
+
+p {
+    color: #68788A;
+    text-align: center;
+    font-size: 15px;
+}
+
+/* 4. Títulos das seções */
+
+h2 {
+    color: #17365D;
+    font-size: 20px;
+    border-bottom: 2px solid #DCE3EB;
+    padding-bottom: 10px;
+}
+
+/* 5. Campos do formulário */
+
+input, select {
+    width: 100%;
+    padding: 12px;
+    margin-top: 8px;
+    border: 1px solid #CCD5DF;
+    border-radius: 7px;
+    font-size: 15px;
+}
+
+/* 6. Botão de envio */
+
+button {
+    width: 100%;
+    padding: 14px;
+    background-color: #17365D;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+/* 7. Efeito ao passar o mouse */
+
+button:hover {
+    background-color: #24558A;
+}
+/* Organização do formulário */
+
+.container {
+    max-width: 700px;
+    margin: 0 auto;
+    background-color: white;
+    padding: 30px;
+    border-radius: 12px;
+}
+/* Campo de observações */
+textarea {
+    display: block;
+    width: 100%;
+    min-height: 140px;
+    padding: 12px;
+    margin-top: 10px;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    border: 1px solid #CBD5E1;
+    border-radius: 6px;
+    resize: vertical;
+}
+/* Botão para gerar mensagem */
+.botao-gerar {
+    background-color: #E0EDFA;
+    color: #19385F;
+    border: 1px solid #A8C5E5;
+}
+
+.botao-gerar:hover {
+    background-color: #C9DDF3;
+}
+
+/* Botão para copiar mensagem */
+.botao-copiar {
+    background-color: #2E8060;
+    color: white;
+}
+
+.botao-copiar:hover {
+    background-color: #24664C;
+}
+#mensagemWhatsApp {
+    margin-top: 10px;
+}
+
+label[for="mensagemWhatsApp"] {
+    display: block;
+    margin-top: 10px;
+}

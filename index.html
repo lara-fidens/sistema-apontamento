@@ -1,0 +1,105 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relatório Diário</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+        <form id="formularioApontamento">
+
+        <!-- CABEÇALHO -->
+        <div class="cabecalho">
+            <h1>Relatório Diário</h1>
+            <p>FIDENS - Registro diário de serviços</p>
+        </div>
+
+        <!-- IDENTIFICAÇÃO -->
+        <div class="secao">
+            <h2>Identificação</h2>
+
+            <label>Nome do apontador:</label>
+            <select id="nomeApontador">
+                <option value="">Selecione seu nome</option>
+                <option value="Bárbara Bitencort">Bárbara Bitencort</option>
+            </select>
+            
+            <br><br>
+
+            <label>Data:</label>
+            <input type="date" id="dataApontamento">
+            <br><br>
+
+            <label>Local de execução:</label>
+            <select id="localExecucao">
+                <option value="">Selecione o local</option>
+                <option value="Local 01">Local 01</option>
+                <option value="Local 02">Local 02</option>
+                <option value="Local 03">Local 03</option>
+            </select>
+        </div>
+
+        <!-- DISPOSITIVOS E SERVIÇOS -->
+        <div class="secao">
+            <h2>Dispositivos e serviços executados</h2>
+
+            <!-- Aqui serão adicionados os dispositivos -->
+            <div id="dispositivosContainer">
+            </div>
+
+            <button type="button" onclick="adicionarDispositivo()">
+                 + Adicionar dispositivo
+            </button>
+        </div>
+
+        <!-- OBSERVAÇÕES -->
+        <div class="secao">
+            <h2>Observações / Ocorrências</h2>
+
+            <label>Descreva problemas, interferências ou outras informações:</label>
+
+            <textarea
+                id="observacoes"
+                placeholder="Digite suas observações (opcional)..."
+                rows="4">
+            </textarea>
+        </div>
+        <!-- MENSAGEM PARA WHATSAPP -->
+        <div class="secao">
+            <h2>Mensagem para WhatsApp</h2>
+
+            <p>
+                Gere uma mensagem com base nas informações preenchidas acima.
+            </p>
+
+            <button type="button" class="botao-gerar" onclick="gerarMensagemWhatsApp()">
+                Gerar mensagem
+            </button>
+
+            <label for="mensagemWhatsApp">Prévia da mensagem:</label>
+
+            <textarea
+                id="mensagemWhatsApp"
+                rows="10"
+                placeholder="A mensagem gerada aparecerá aqui..."
+                readonly>
+            </textarea>
+
+            <button type="button" class="botao-copiar" onclick="copiarMensagemWhatsApp()">
+                Copiar mensagem
+            </button>
+        </div>
+        <button type="button" class="botao-enviar" onclick="enviarApontamento()">
+            Enviar apontamento
+        </button>
+        </form>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="script.js"></script>
+</body>
+</html>
