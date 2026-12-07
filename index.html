@@ -36,11 +36,26 @@
             <br><br>
 
             <label>Local de execução:</label>
-            <select id="localExecucao">
+            <select id="localExecucao" onchange="atualizarListaDispositivos()">
+
                 <option value="">Selecione o local</option>
-                <option value="Local 01">Local 01</option>
-                <option value="Local 02">Local 02</option>
-                <option value="Local 03">Local 03</option>
+
+                <option value="CWA 002 - GREIDE COLADO">CWA 002 - GREIDE COLADO</option>
+
+                <option value="CWA 003 - ATERRO 1">CWA 003 - ATERRO 1</option>
+
+                <option value="CWA 005 - CORTE 2">CWA 005 - CORTE 2</option>
+
+                <option value="CWA 006 - ATERRO 2">CWA 006 - ATERRO 2</option>
+
+                <option value="CWA 007 - ATERRO 3">CWA 007 - ATERRO 3</option>
+
+                <option value="CWA 010 - ACESSO PROVISÓRIO">CWA 010 - ACESSO PROVISÓRIO</option>
+
+                <option value="CWA 011 - NOVO EMBOQUE">CWA 011 - NOVO EMBOQUE</option>
+
+                <option value="PLANO DE CHUVA">PLANO DE CHUVA</option>
+
             </select>
         </div>
 
@@ -63,7 +78,10 @@
 
             <label>Descreva problemas, interferências ou outras informações:</label>
 
-            <textarea id="observacoes" placeholder="Digite suas observações (opcional)..." rows="4"></textarea>
+            <textarea
+                id="observacoes"
+                placeholder="Digite suas observações (opcional)..."
+                rows="4"></textarea>
         </div>
         <!-- MENSAGEM PARA WHATSAPP -->
         <div class="secao">
