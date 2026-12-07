@@ -9,12 +9,71 @@ const supabaseClient = window.supabase.createClient(
 // Contador para identificar cada dispositivo
 let contadorDispositivos = 0;
 
+// Relação de dispositivos por local
+const dispositivosPorLocal = {
+
+    "CWA 002 - GREIDE COLADO": ["D-1", "D-2", "D-3"],
+
+    "CWA 003 - ATERRO 1": ["D-4", "D-5", "D-6"],
+
+    "CWA 005 - CORTE 2": ["D-7", "D-8", "D-9"],
+
+    "CWA 006 - ATERRO 2": ["D-10", "D-11", "D-12"],
+
+    "CWA 007 - ATERRO 3": ["D-13", "D-14", "D-15"],
+
+    "CWA 010 - ACESSO PROVISÓRIO": ["D-16", "D-17", "D-18"],
+
+    "CWA 011 - NOVO EMBOQUE": ["D-19", "D-20", "D-21"],
+
+    "PLANO DE CHUVA": ["D-22", "D-23", "D-24"]
+
+};
+
+
+// Atualiza a lista de dispositivos conforme o local
+function atualizarListaDispositivos() {
+
+    let local = document.getElementById("localExecucao").value;
+
+    let lista = dispositivosPorLocal[local] || [];
+
+    document.querySelectorAll(".dispositivo-item").forEach(function(dispositivo) {
+
+        let id = dispositivo.id.replace("dispositivo-", "");
+
+        let datalist = document.getElementById("listaDispositivos-" + id);
+
+        datalist.innerHTML = "";
+
+        lista.forEach(function(nome) {
+
+            let opcao = document.createElement("option");
+            opcao.value = nome;
+
+            datalist.appendChild(opcao);
+
+        });
+
+    });
+
+}
+
+
 // Adiciona um novo dispositivo ao formulário
 function adicionarDispositivo() {
 
     contadorDispositivos++;
 
     let id = contadorDispositivos;
+
+    let local = document.getElementById("localExecucao").value;
+
+    let lista = dispositivosPorLocal[local] || [];
+
+    let opcoes = lista.map(function(nome) {
+        return `<option value="${nome}">`;
+    }).join("");
 
     let novoDispositivo = document.createElement("div");
 
@@ -31,17 +90,13 @@ function adicionarDispositivo() {
         <input
             type="text"
             id="tipoDispositivo-${id}"
-            list="listaDispositivos"
+            list="listaDispositivos-${id}"
             placeholder="Digite ou selecione um dispositivo"
             onchange="atualizarCamposDispositivo(${id})"
         >
 
-        <datalist id="listaDispositivos">
-            <option value="STC-72">
-            <option value="VPAC-16">
-            <option value="Sarjeta de Pavimento">
-            <option value="Tamponamento do Rejeitoduto">
-            <option value="Lançamento de Aduelas">
+        <datalist id="listaDispositivos-${id}">
+            ${opcoes}
         </datalist>
 
         <div id="camposDispositivo-${id}"></div>
@@ -54,6 +109,8 @@ function adicionarDispositivo() {
     document.getElementById("dispositivosContainer")
         .appendChild(novoDispositivo);
 }
+
+
 function removerDispositivo(id) {
 
     let dispositivo = document.getElementById("dispositivo-" + id);
@@ -61,6 +118,8 @@ function removerDispositivo(id) {
     dispositivo.remove();
 
 }
+
+
 function atualizarCamposDispositivo(id) {
 
     let tipo = document.getElementById("tipoDispositivo-" + id).value;
@@ -70,105 +129,54 @@ function atualizarCamposDispositivo(id) {
     // Limpa os campos anteriores
     campos.innerHTML = "";
 
-    // Dispositivos especiais: somente unidades
-    if (
-        tipo === "Tamponamento do Rejeitoduto" ||
-        tipo === "Lançamento de Aduelas"
-    ) {
-
-        campos.innerHTML = `
-            <h4>Produção</h4>
-
-            <label>Unidades diárias:</label>
-            <input type="number" min="0" step="any"
-                placeholder="Quantidade do dia">
-
-            <label>Unidades totais:</label>
-            <input type="number" min="0" step="any"
-                placeholder="Quantidade acumulada">
-        `;
-
-    }
-    // Dispositivos da lista: escavação, gabarito e concretagem
-    else if (
-        tipo === "STC-72" ||
-        tipo === "VPAC-16" ||
-        tipo === "Sarjeta de Pavimento"
-    ) {
-
-        campos.innerHTML = `
-            <h4>Escavação</h4>
-
-            <label>Metros lineares no dia (m):</label>
-            <input type="number" min="0" step="any">
-
-            <label>Metros lineares totais (m):</label>
-            <input type="number" min="0" step="any">
-
-            <h4>Aplicação de Gabarito</h4>
-
-            <label>Metros lineares no dia (m):</label>
-            <input type="number" min="0" step="any">
-
-            <label>Metros lineares totais (m):</label>
-            <input type="number" min="0" step="any">
-
-            <h4>Concretagem</h4>
-
-            <label>Metros cúbicos no dia (m³):</label>
-            <input type="number" min="0" step="any">
-
-            <label>Metros lineares no dia (m):</label>
-            <input type="number" min="0" step="any">
-
-            <label>Metros lineares totais (m):</label>
-            <input type="number" min="0" step="any">
-        `;
-
+    // Não exibe os campos se nenhum dispositivo estiver preenchido
+    if (tipo === "") {
+        return;
     }
 
-    // Dispositivo digitado que não está na lista: todos os campos
-    else if (tipo !== "") {
+    // Todos os dispositivos terão os quatro grupos de produção
+    campos.innerHTML = `
 
-        campos.innerHTML = `
-            <h4>Escavação</h4>
+        <h4>Escavação</h4>
 
-            <label>Metros lineares no dia (m):</label>
-            <input type="number" min="0" step="any">
+        <label>Metros lineares no dia (m):</label>
+        <input type="number" min="0" step="any">
 
-            <label>Metros lineares totais (m):</label>
-            <input type="number" min="0" step="any">
+        <label>Metros lineares totais (m):</label>
+        <input type="number" min="0" step="any">
 
-            <h4>Aplicação de Gabarito</h4>
+        <h4>Aplicação de Gabarito</h4>
 
-            <label>Metros lineares no dia (m):</label>
-            <input type="number" min="0" step="any">
+        <label>Metros lineares no dia (m):</label>
+        <input type="number" min="0" step="any">
 
-            <label>Metros lineares totais (m):</label>
-            <input type="number" min="0" step="any">
+        <label>Metros lineares totais (m):</label>
+        <input type="number" min="0" step="any">
 
-            <h4>Concretagem</h4>
+        <h4>Concretagem</h4>
 
-            <label>Metros cúbicos no dia (m³):</label>
-            <input type="number" min="0" step="any">
+        <label>Metros cúbicos no dia (m³):</label>
+        <input type="number" min="0" step="any">
 
-            <label>Metros lineares no dia (m):</label>
-            <input type="number" min="0" step="any">
+        <label>Metros lineares no dia (m):</label>
+        <input type="number" min="0" step="any">
 
-            <label>Metros lineares totais (m):</label>
-            <input type="number" min="0" step="any">
+        <label>Metros lineares totais (m):</label>
+        <input type="number" min="0" step="any">
 
-            <h4>Produção em unidades</h4>
+        <h4>Produção em Unidades</h4>
 
-            <label>Unidades diárias:</label>
-            <input type="number" min="0" step="any">
+        <label>Unidades diárias:</label>
+        <input type="number" min="0" step="any">
 
-            <label>Unidades totais:</label>
-            <input type="number" min="0" step="any">
-        `;
+        <label>Unidades totais:</label>
+        <input type="number" min="0" step="any">
 
-    }
+    `;
+
 }
+
+
 function gerarMensagemWhatsApp() {
 
     // 1. Identificação do apontamento
@@ -187,7 +195,7 @@ function gerarMensagemWhatsApp() {
         .toLocaleDateString("pt-BR");
 
     // 2. Monta o cabeçalho da mensagem
-    let mensagem = 
+    let mensagem =
         "*RELATÓRIO DIÁRIO*\n\n" +
         "*Apontador:* " + nome + "\n" +
         "*Data:* " + dataFormatada + "\n" +
@@ -199,7 +207,7 @@ function gerarMensagemWhatsApp() {
     dispositivos.forEach(function(dispositivo) {
 
         let tipo = dispositivo.querySelector(
-            'input[list="listaDispositivos"]'
+            'input[id^="tipoDispositivo-"]'
         ).value;
 
         let valores = dispositivo.querySelectorAll(
@@ -220,6 +228,7 @@ function gerarMensagemWhatsApp() {
                 );
             }
         }
+
         // Função para adicionar título somente se algum campo do grupo tiver valor
         function adicionarTitulo(rotulo, indices) {
 
@@ -232,63 +241,50 @@ function gerarMensagemWhatsApp() {
             }
         }
 
-        // 4. Dispositivos especiais
-        if (
-            tipo === "Tamponamento do Rejeitoduto" ||
-            tipo === "Lançamento de Aduelas"
-        ) {
-            adicionarDetalhe("Unidades diárias", 0, "");
-            adicionarDetalhe("Unidades totais", 1, "");
-        }
+        // 4. Escavação
+        adicionarTitulo("ESCAVAÇÃO", [0, 1]);
 
-        // 5. Demais dispositivos
-        else {
+        adicionarDetalhe("Metros lineares no dia", 0, "m");
+        adicionarDetalhe("Metros lineares total", 1, "m");
 
-            adicionarTitulo("ESCAVAÇÃO", [0, 1]);
+        // 5. Aplicação de gabarito
+        adicionarTitulo("APLICAÇÃO DE GABARITO", [2, 3]);
 
-            adicionarDetalhe("Metros lineares no dia", 0, "m");
-            adicionarDetalhe("Metros lineares total", 1, "m");
+        adicionarDetalhe("Metros lineares no dia", 2, "m");
+        adicionarDetalhe("Metros lineares total", 3, "m");
 
-            adicionarTitulo("APLICAÇÃO DE GABARITO", [2, 3]);
+        // 6. Concretagem
+        adicionarTitulo("CONCRETAGEM", [4, 5, 6]);
 
-            adicionarDetalhe("Metros lineares no dia", 2, "m");
-            adicionarDetalhe("Metros lineares total", 3, "m");
+        adicionarDetalhe("Metros cúbicos no dia", 4, "m³");
+        adicionarDetalhe("Metros lineares no dia", 5, "m");
+        adicionarDetalhe("Metros lineares total", 6, "m");
 
-            adicionarTitulo("CONCRETAGEM", [4, 5, 6]);
+        // 7. Produção em unidades
+        adicionarTitulo("PRODUÇÃO EM UNIDADES", [7, 8]);
 
-            adicionarDetalhe("Metros cúbicos no dia", 4, "m³");
-            adicionarDetalhe("Metros lineares no dia", 5, "m");
-            adicionarDetalhe("Metros lineares total", 6, "m");
+        adicionarDetalhe("Unidades diárias", 7, "");
+        adicionarDetalhe("Unidades totais", 8, "");
 
-            if (
-                tipo !== "STC-72" &&
-                tipo !== "VPAC-16" &&
-                tipo !== "Sarjeta de Pavimento"
-            ) {
-                adicionarTitulo("PRODUÇÃO EM UNIDADES", [7, 8]);
-
-                adicionarDetalhe("Unidades diárias", 7, "");
-                adicionarDetalhe("Unidades totais", 8, "");
-            }
-        }
-
-        // 6. Adiciona o dispositivo à mensagem
+        // 8. Adiciona o dispositivo à mensagem
         if (tipo !== "" && detalhes.length > 0) {
             mensagem += "\n\n*" + tipo + "*\n" +
                 detalhes.join("\n");
         }
     });
 
-    // 7. Adiciona as observações, se existirem
+    // 9. Adiciona as observações, se existirem
     let observacoes = document.getElementById("observacoes").value;
 
     if (observacoes.trim() !== "") {
         mensagem += "\n\n*Observações:*\n" + observacoes;
     }
 
-    // 8. Exibe a mensagem no formulário
+    // 10. Exibe a mensagem no formulário
     document.getElementById("mensagemWhatsApp").value = mensagem;
 }
+
+
 async function copiarMensagemWhatsApp() {
 
     // Busca o texto gerado
@@ -302,14 +298,19 @@ async function copiarMensagemWhatsApp() {
 
     // Copia a mensagem
     try {
+
         await navigator.clipboard.writeText(mensagem);
 
         alert("Mensagem copiada com sucesso! Agora é só colar no WhatsApp.");
 
     } catch (erro) {
+
         alert("Não foi possível copiar a mensagem. Tente novamente.");
+
     }
 }
+
+
 async function enviarApontamento() {
 
     let nome = document.getElementById("nomeApontador").value.trim();
@@ -354,7 +355,7 @@ async function enviarApontamento() {
     dispositivos.forEach(function(dispositivo) {
 
         let tipo = dispositivo.querySelector(
-            'input[list="listaDispositivos"]'
+            'input[id^="tipoDispositivo-"]'
         ).value.trim();
 
         if (!tipo) return;
@@ -365,40 +366,23 @@ async function enviarApontamento() {
             ' input[type="number"]'
         );
 
-        // Dispositivos especiais
-        if (
-            tipo === "Tamponamento do Rejeitoduto" ||
-            tipo === "Lançamento de Aduelas"
-        ) {
+        // Escavação
+        adicionarRegistro(tipo, "Escavação", "Quantidade diária", "m", valores[0].value);
+        adicionarRegistro(tipo, "Escavação", "Quantidade total", "m", valores[1].value);
 
-            adicionarRegistro(tipo, "Produção", "Unidades diárias", "un", valores[0].value);
-            adicionarRegistro(tipo, "Produção", "Unidades totais", "un", valores[1].value);
+        // Aplicação de gabarito
+        adicionarRegistro(tipo, "Aplicação de Gabarito", "Quantidade diária", "m", valores[2].value);
+        adicionarRegistro(tipo, "Aplicação de Gabarito", "Quantidade total", "m", valores[3].value);
 
-        } else {
+        // Concretagem
+        adicionarRegistro(tipo, "Concretagem", "Quantidade diária", "m³", valores[4].value);
+        adicionarRegistro(tipo, "Concretagem", "Quantidade linear diária", "m", valores[5].value);
+        adicionarRegistro(tipo, "Concretagem", "Quantidade linear total", "m", valores[6].value);
 
-            // Escavação
-            adicionarRegistro(tipo, "Escavação", "Quantidade diária", "m", valores[0].value);
-            adicionarRegistro(tipo, "Escavação", "Quantidade total", "m", valores[1].value);
+        // Produção em unidades
+        adicionarRegistro(tipo, "Produção", "Unidades diárias", "un", valores[7].value);
+        adicionarRegistro(tipo, "Produção", "Unidades totais", "un", valores[8].value);
 
-            // Aplicação de gabarito
-            adicionarRegistro(tipo, "Aplicação de Gabarito", "Quantidade diária", "m", valores[2].value);
-            adicionarRegistro(tipo, "Aplicação de Gabarito", "Quantidade total", "m", valores[3].value);
-
-            // Concretagem
-            adicionarRegistro(tipo, "Concretagem", "Quantidade diária", "m³", valores[4].value);
-            adicionarRegistro(tipo, "Concretagem", "Quantidade linear diária", "m", valores[5].value);
-            adicionarRegistro(tipo, "Concretagem", "Quantidade linear total", "m", valores[6].value);
-
-            // Dispositivo digitado fora da lista
-            if (
-                tipo !== "STC-72" &&
-                tipo !== "VPAC-16" &&
-                tipo !== "Sarjeta de Pavimento"
-            ) {
-                adicionarRegistro(tipo, "Produção", "Unidades diárias", "un", valores[7].value);
-                adicionarRegistro(tipo, "Produção", "Unidades totais", "un", valores[8].value);
-            }
-        }
     });
 
     // Verifica se existe produção ou observação
