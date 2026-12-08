@@ -26,7 +26,7 @@ const dispositivosPorLocal = {
 
     "CWA 011 - NOVO EMBOQUE": ["CANAL CAVA/ SUMP"],
 
-    "PLANO DE CHUVA": []
+    "PLANO DE CHUVA": ["CANALETA ADME"]
 
 };
 
