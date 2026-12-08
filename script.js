@@ -12,7 +12,7 @@ let contadorDispositivos = 0;
 // Relação de dispositivos por local
 const dispositivosPorLocal = {
 
-    "CWA 002 - GREIDE COLADO": ["BSTC-006", "BSTC-009", "DA-01", "DA-03", "DCD-02", "DCD-03", "SARJETA DE PAVIMENTO LADO ESQUERDO", "SARJETA DE PAVIMENTO LADO DIREITO", "STC-74", "STC-73", "STC-70", "STC-71", "Canal-04 (SIT)", "VPAC-19", "DES-6 (VPAC-19)", "DES-8 (VPAC-16)", "DED-06.2A (DA-03)", " CCS-1", " CCS-2", " CCS-5", " CCS-6", " CCS-9", "CX-01 (VPAC-16)", "CX-16 (BSTC 09)"],
+    "CWA 002 - GREIDE COLADO": ["BSTC-006", "BSTC-009", "DA-01", "DA-03", "DCD-02", "DCD-03", "SARJETA DE PAVIMENTO LADO ESQUERDO", "SARJETA DE PAVIMENTO LADO DIREITO", "STC-74", "STC-73", "STC-70", "STC-71", "Canal-04 (SIT)", "VPAC-19", "DES-6 (VPAC-19)", "DES-8 (VPAC-16)", "DED-06.2A (DA-03)", "CCS-1", "CCS-2", "CCS-5", "CCS-6", "CCS-9", "CX-01 (VPAC-16)", "CX-16 (BSTC 09)"],
 
     "CWA 003 - ATERRO 1": ["BSTC-02", "BSTC-03", "BSTC-10", "DA-08", "DA-09", "DAD-01", "SARJETA DE PAVIMENTO LADO ESQUERDO", "SARJETA DE PAVIMENTO LADO DIREITO", "STC-61", "STC-59", "STC-55", "STC-56", "STC-57", "STC-58", "STC-54", "STC-53", "STC-52", "STC-51", "Canal-05", "Canal-06", "Canal-07", "Canal-08", "VPAC-01", "VPAC-02", "VPAC-11", "DED-06A", "DES (VPAC-11)", "DEB", "CCS-12", "CCS-13", "CCS-14", "CCS-16", "CX-08", "CX-09", "CX-10", "CX-11"],
 
